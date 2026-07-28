@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useDebouncedCallback } from 'use-debounce';
 
 import SearchBox from '../SearchBox/SearchBox';
@@ -19,6 +19,7 @@ export default function App() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['notes', search, page],
     queryFn: () => fetchNotes(search, page),
+    placeholderData: keepPreviousData,
   });
 
   const handleSearchChange = useDebouncedCallback((value: string) => {

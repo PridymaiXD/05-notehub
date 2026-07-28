@@ -41,27 +41,18 @@ export default function NoteForm({ onClose }: NoteFormProps) {
       validationSchema={validationSchema}
       onSubmit={handleSubmit}
     >
-      <Form className={css.form}>
-        {/* Твои поля формы */}
-        <Field name="title" />
-        <ErrorMessage name="title" component="span" />
+      <Form className={css.form}> 
 
-        <Field name="content" as="textarea" />
-        <ErrorMessage name="content" component="span" />
-
-        <Field name="tag" as="select">
-          <option value="Work">Work</option>
-          <option value="Personal">Personal</option>
-          <option value="Meeting">Meeting</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Todo">Todo</option>
-        </Field>
-        <ErrorMessage name="tag" component="span" />
-
-        <button type="submit" disabled={mutation.isPending}>
-          {mutation.isPending ? 'Creating...' : 'Create Note'}
-        </button>
-      </Form>
+<div className={css.actions}>
+    <button type="button" onClick={onClose} className={css.cancelBtn}>
+      Cancel
+    </button>
+    
+    <button type="submit" disabled={mutation.isPending}>
+      {mutation.isPending ? 'Creating...' : 'Create Note'}
+    </button>
+  </div>
+</Form>
     </Formik>
   );
 }
