@@ -11,7 +11,9 @@ interface NoteFormProps {
 const validationSchema = Yup.object({
   title: Yup.string().min(3).max(50).required('Required'),
   content: Yup.string().max(500),
-  tag: Yup.string().oneOf(['Work', 'Personal', 'Meeting', 'Shopping', 'Todo']).required('Required'),
+  tag: Yup.string()
+    .oneOf(['Work', 'Personal', 'Meeting', 'Shopping', 'Todo'])
+    .required('Required'),
 });
 
 const initialValues: CreateNotePayload = {
@@ -41,18 +43,41 @@ export default function NoteForm({ onClose }: NoteFormProps) {
       validationSchema={validationSchema}
       onSubmit={handleSubmit}
     >
-      <Form className={css.form}> 
+      <Form className={css.form}>
+        <div className={css.fieldGroup}>
+          <label htmlFor="title">Title</label>
+          <Field id="title" name="title" type="text" />
+          <ErrorMessage name="title" component="span" className={css.error} />
+        </div>
 
-<div className={css.actions}>
-    <button type="button" onClick={onClose} className={css.cancelBtn}>
-      Cancel
-    </button>
-    
-    <button type="submit" disabled={mutation.isPending}>
-      {mutation.isPending ? 'Creating...' : 'Create Note'}
-    </button>
-  </div>
-</Form>
+        <div className={css.fieldGroup}>
+          <label htmlFor="content">Content</label>
+          <Field id="content" name="content" as="textarea" />
+          <ErrorMessage name="content" component="span" className={css.error} />
+        </div>
+
+        <div className={css.fieldGroup}>
+          <label htmlFor="tag">Tag</label>
+          <Field id="tag" name="tag" as="select">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Meeting">Meeting</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Todo">Todo</option>
+          </Field>
+          <ErrorMessage name="tag" component="span" className={css.error} />
+        </div>
+
+        <div className={css.actions}>
+          <button type="button" onClick={onClose} className={css.cancelBtn}>
+            Cancel
+          </button>
+          
+          <button type="submit" disabled={mutation.isPending}>
+            {mutation.isPending ? 'Creating...' : 'Create Note'}
+          </button>
+        </div>
+      </Form>
     </Formik>
   );
 }
